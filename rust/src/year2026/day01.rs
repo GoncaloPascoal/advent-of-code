@@ -1,6 +1,6 @@
 use std::{collections::HashMap, fs};
 
-fn parse_input(path: &str) -> Vec<i32> {
+fn parse_input(path: &str) -> Vec<u32> {
     fs::read_to_string(path)
         .expect("Could not read input file")
         .lines()
@@ -8,7 +8,7 @@ fn parse_input(path: &str) -> Vec<i32> {
         .collect()
 }
 
-fn count_occurrences(ids: &Vec<i32>) -> HashMap<i32, usize> {
+fn count_occurrences(ids: &Vec<u32>) -> HashMap<u32, usize> {
     let mut hash_map = HashMap::new();
 
     for id in ids {
@@ -22,30 +22,24 @@ fn count_occurrences(ids: &Vec<i32>) -> HashMap<i32, usize> {
 }
 
 pub fn solve() {
-    let ids = parse_input("../../../data/2026/day01.txt");
+    let ids = parse_input("../data/2026/day01.txt");
     let map = count_occurrences(&ids);
 
-    let mut entries: Vec<(&i32, &usize)> = map.iter().collect();
-    entries.sort_by_key(|entry| entry.1);
+    let mut buckets = vec![Vec::new(); ids.len()];
 
-    println!("Day 01");
+    for (id, frequency) in map {
+        buckets[frequency - 1].push(id);
+    }
+
+    println!("Day 1");
 
     println!(
         "Part 1: {}",
-        entries
-            .iter()
-            .map(|x| *x.0)
-            .rev()
-            .take(3)
-            .fold(1, i32::strict_mul)
+        buckets.iter().flatten().rev().take(3).product::<u32>()
     );
 
     println!(
         "Part 2: {}",
-        entries
-            .iter()
-            .map(|x| *x.0)
-            .take(3)
-            .fold(1, i32::strict_mul)
+        buckets.iter().flatten().take(3).product::<u32>()
     );
 }
