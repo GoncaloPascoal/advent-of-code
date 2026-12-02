@@ -9,6 +9,11 @@
 - [2023 (30 / 50 ⭐)](#2023-30--50-)
 - [2022 (10 / 50 ⭐)](#2022-10--50-)
 
+## [2026](https://www.adventofcode.com/2026) (2 / 24 ⭐)
+|                    Day                     |                  Languages                      | Stars |
+|:------------------------------------------:|:-----------------------------------------------:|:-----:|
+|  [1](https://adventofcode.com/2026/day/1)  | [![](img/rust.png)](rust/src/year2026/day01.rs) |  ⭐⭐   |
+
 ## [2023](https://www.adventofcode.com/2023) (30 / 50 ⭐)
 
 |                    Day                     |                  Languages                  | Stars |
