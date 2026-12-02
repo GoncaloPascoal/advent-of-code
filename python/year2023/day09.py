@@ -1,12 +1,11 @@
-
 """
 Day 9 - Mirage Maintenance
 """
 
 
 def parse_input() -> list[list[int]]:
-    with open('data/day09.txt', encoding='utf8') as f:
-        return [[int(x) for x in line.strip().split()] for line in f.readlines()]
+    with open("data/2023/day09.txt", encoding="utf8") as f:
+        return [[int(x) for x in line.strip().split()] for line in f]
 
 
 def calculate_differences(series: list[int]) -> list[list[int]]:
@@ -14,6 +13,7 @@ def calculate_differences(series: list[int]) -> list[list[int]]:
     while any(differences[-1]):
         differences.append([b - a for a, b in zip(differences[-1], differences[-1][1:])])
     return differences
+
 
 def part_1(data: list[list[int]]) -> int:
     sum_extrapolated = 0
@@ -28,6 +28,7 @@ def part_1(data: list[list[int]]) -> int:
         sum_extrapolated += differences[0][-1]
 
     return sum_extrapolated
+
 
 def part_2(data: list[list[int]]):
     sum_extrapolated = 0
@@ -51,5 +52,5 @@ def main():
     print(part_2(data))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

@@ -1,4 +1,3 @@
-
 """
 Day 2 - Cube Conundrum
 """
@@ -10,20 +9,20 @@ from typing import TypeAlias
 Draw: TypeAlias = tuple[int, int, int]  # Red, Green, Blue
 Game: TypeAlias = list[Draw]
 
+
 def parse_input() -> list[Game]:
-    with open('data/day02.txt', encoding='utf8') as f:
+    with open("data/2023/day02.txt", encoding="utf8") as f:
         lines = f.readlines()
 
     games = []
     for line in lines:
         game = []
-        line = line.split(':')[1].strip()
+        line = line.split(":")[1].strip()
 
-        for draw_str in line.split(';'):
+        for draw_str in line.split(";"):
             draw = tuple(
-                int(match.group(1))
-                if (match := re.search(f'(\\d+) {color}', draw_str)) is not None else 0
-                for color in ['red', 'green', 'blue']
+                int(match.group(1)) if (match := re.search(f"(\\d+) {color}", draw_str)) is not None else 0
+                for color in ["red", "green", "blue"]
             )
             game.append(draw)
 
@@ -45,6 +44,7 @@ def part_1(games: list[Game]) -> int:
 
     return sum_ids
 
+
 def part_2(games: list[Game]) -> int:
     sum_powers = 0
 
@@ -64,5 +64,5 @@ def main():
     print(part_2(games))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

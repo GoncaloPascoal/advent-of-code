@@ -1,17 +1,17 @@
-
 """
 Day 16 - The Floor Will Be Lava
 """
 
 from dataclasses import dataclass
-from typing import Self, NamedTuple
+from typing import NamedTuple, Self
 
 import numpy as np
 
 
 def parse_input() -> np.ndarray:
-    with open('data/day16.txt', encoding='utf8') as f:
+    with open("data/2023/day16.txt", encoding="utf8") as f:
         return np.array([list(line) for line in f.read().splitlines()])
+
 
 class Vector2D(NamedTuple):
     row: int
@@ -48,6 +48,7 @@ Vector2D.DOWN = Vector2D(1, 0)
 Vector2D.LEFT = Vector2D(0, -1)
 Vector2D.RIGHT = Vector2D(0, 1)
 
+
 @dataclass
 class Beam:
     position: Vector2D
@@ -70,8 +71,10 @@ class Beam:
     def vertical(self) -> bool:
         return self.velocity.col == 0
 
+
 def is_inside_grid(grid: np.ndarray, position: Vector2D) -> bool:
     return 0 <= position.row < grid.shape[0] and 0 <= position.col < grid.shape[1]
+
 
 def calculate_energized_tiles(grid: np.ndarray, start_beam: Beam) -> int:
     beams = [start_beam]
@@ -87,7 +90,7 @@ def calculate_energized_tiles(grid: np.ndarray, start_beam: Beam) -> int:
                 cell = grid[*beam.position]
 
                 match cell:
-                    case '/':
+                    case "/":
                         if beam.horizontal:
                             beam.rotate_left()
                         else:
@@ -95,7 +98,7 @@ def calculate_energized_tiles(grid: np.ndarray, start_beam: Beam) -> int:
 
                         beam.move()
                         new_beams.append(beam)
-                    case '\\':
+                    case "\\":
                         if beam.horizontal:
                             beam.rotate_right()
                         else:
@@ -103,7 +106,7 @@ def calculate_energized_tiles(grid: np.ndarray, start_beam: Beam) -> int:
 
                         beam.move()
                         new_beams.append(beam)
-                    case '-' if beam.vertical:
+                    case "-" if beam.vertical:
                         if beam.position not in used_splitters:
                             beam_left = Beam(beam.position, Vector2D.LEFT)
                             beam_right = Beam(beam.position, Vector2D.RIGHT)
@@ -115,7 +118,7 @@ def calculate_energized_tiles(grid: np.ndarray, start_beam: Beam) -> int:
                             new_beams.append(beam_right)
 
                             used_splitters.add(beam.position)
-                    case '|' if beam.horizontal:
+                    case "|" if beam.horizontal:
                         if beam.position not in used_splitters:
                             beam_up = Beam(beam.position, Vector2D.UP)
                             beam_down = Beam(beam.position, Vector2D.DOWN)
@@ -139,6 +142,7 @@ def calculate_energized_tiles(grid: np.ndarray, start_beam: Beam) -> int:
 def part_1(grid: np.ndarray) -> int:
     return calculate_energized_tiles(grid, Beam(Vector2D.ZERO, Vector2D.RIGHT))
 
+
 def part_2(grid: np.ndarray) -> int:
     max_energized_tiles = 0
     num_rows, num_cols = grid.shape
@@ -147,14 +151,14 @@ def part_2(grid: np.ndarray) -> int:
         max_energized_tiles = max(
             max_energized_tiles,
             calculate_energized_tiles(grid, Beam(Vector2D(i, 0), Vector2D.RIGHT)),
-            calculate_energized_tiles(grid, Beam(Vector2D(i, num_cols - 1), Vector2D.LEFT))
+            calculate_energized_tiles(grid, Beam(Vector2D(i, num_cols - 1), Vector2D.LEFT)),
         )
 
     for j in range(num_cols):
         max_energized_tiles = max(
             max_energized_tiles,
             calculate_energized_tiles(grid, Beam(Vector2D(0, j), Vector2D.DOWN)),
-            calculate_energized_tiles(grid, Beam(Vector2D(num_rows - 1, j), Vector2D.UP))
+            calculate_energized_tiles(grid, Beam(Vector2D(num_rows - 1, j), Vector2D.UP)),
         )
 
     return max_energized_tiles
@@ -166,5 +170,5 @@ def main():
     print(part_2(grid))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

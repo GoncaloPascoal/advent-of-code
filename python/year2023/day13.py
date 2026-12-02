@@ -1,25 +1,23 @@
-
 """
 Day 13 - Point of Incidence
 """
 
 
 def parse_input() -> list[list[str]]:
-    with open('data/day13.txt', encoding='utf8') as f:
-        return [
-            pattern.splitlines()
-            for pattern in f.read().replace('.', '0').replace('#', '1').split('\n\n')
-        ]
+    with open("data/2023/day13.txt", encoding="utf8") as f:
+        return [pattern.splitlines() for pattern in f.read().replace(".", "0").replace("#", "1").split("\n\n")]
 
 
 def convert_to_int(pattern: list[str]) -> tuple[list[int], list[int]]:
     horizontal = [int(line, 2) for line in pattern]
-    vertical = [int(''.join(line[i] for line in pattern), 2) for i in range(len(pattern[0]))]
+    vertical = [int("".join(line[i] for line in pattern), 2) for i in range(len(pattern[0]))]
 
     return horizontal, vertical
 
+
 def is_reflection_axis(data: list[int], axis: int) -> bool:
-    return all(left == right for left, right in zip(data[axis - 1::-1], data[axis:]))
+    return all(left == right for left, right in zip(data[axis - 1 :: -1], data[axis:]))
+
 
 def part_1(patterns: list[list[str]]) -> int:
     result = 0
@@ -37,13 +35,15 @@ def part_1(patterns: list[list[str]]) -> int:
 
     return result
 
+
 def is_power_of_two(x: int) -> bool:
     return x & (x - 1) == 0
+
 
 def is_smudge_axis(data: list[int], axis: int) -> int:
     found_smudge = False
 
-    for left, right in zip(data[axis - 1::-1], data[axis:]):
+    for left, right in zip(data[axis - 1 :: -1], data[axis:]):
         xor = left ^ right
 
         if xor:
@@ -58,6 +58,7 @@ def is_smudge_axis(data: list[int], axis: int) -> int:
                 return False
 
     return found_smudge
+
 
 def part_2(patterns: list[list[str]]) -> int:
     result = 0
@@ -82,6 +83,5 @@ def main():
     print(part_2(patterns))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
-

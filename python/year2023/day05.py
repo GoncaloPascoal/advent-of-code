@@ -1,11 +1,10 @@
-
 """
 Day 5 - If You Give A Seed A Fertilizer
 """
 
 import itertools
 import sys
-from typing import NamedTuple, Optional
+from typing import NamedTuple
 
 
 class RangeMap(NamedTuple):
@@ -17,35 +16,40 @@ class RangeMap(NamedTuple):
     def source_end(self) -> int:
         return self.source_start + self.length
 
+
 class PuzzleInput(NamedTuple):
     seeds: list[int]
     maps: list[list[RangeMap]]
+
 
 class SeedRange(NamedTuple):
     start: int
     length: int
 
+
 def parse_input() -> PuzzleInput:
-    with open('data/day05.txt', encoding='utf8') as f:
-        data = f.read().split('\n\n')
+    with open("data/2023/day05.txt", encoding="utf8") as f:
+        data = f.read().split("\n\n")
 
     seeds_str = data.pop(0)
-    seeds = [int(seed) for seed in seeds_str.removeprefix('seeds: ').split()]
+    seeds = [int(seed) for seed in seeds_str.removeprefix("seeds: ").split()]
 
     maps = []
 
     for chunk in data:
         lines = chunk.splitlines()[1:]
 
-        maps.append(sorted(
-            [RangeMap(*(int(x) for x in line.split())) for line in lines],
-            key=lambda x: x[1],
-        ))
+        maps.append(
+            sorted(
+                [RangeMap(*(int(x) for x in line.split())) for line in lines],
+                key=lambda x: x[1],
+            )
+        )
 
     return PuzzleInput(seeds, maps)
 
 
-def binary_search(range_maps: list[RangeMap], value: int) -> tuple[int, Optional[int]]:
+def binary_search(range_maps: list[RangeMap], value: int) -> tuple[int, int | None]:
     # Binary search isn't really needed in this case because the number of range maps is small,
     # but it should be more efficient for larger inputs.
 
@@ -64,6 +68,7 @@ def binary_search(range_maps: list[RangeMap], value: int) -> tuple[int, Optional
 
     return value, left
 
+
 def part_1(data: PuzzleInput) -> int:
     min_location = sys.maxsize
 
@@ -73,6 +78,7 @@ def part_1(data: PuzzleInput) -> int:
         min_location = min(min_location, seed)
 
     return min_location
+
 
 def part_2(data: PuzzleInput) -> int:
     it = iter(data.seeds)
@@ -128,5 +134,5 @@ def main():
     print(part_2(data))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

@@ -1,4 +1,3 @@
-
 """
 Day 15 - Lens Library
 """
@@ -7,7 +6,7 @@ from collections import OrderedDict
 
 
 def parse_input() -> str:
-    with open('data/day15.txt', encoding='utf8') as f:
+    with open("data/2023/day15.txt", encoding="utf8") as f:
         return f.read().strip()
 
 
@@ -17,13 +16,15 @@ def hash_algorithm(s: str) -> int:
         val = ((val + ord(c)) * 17) % 256
     return val
 
+
 def part_1(sequence: str) -> int:
-    return sum(hash_algorithm(s) for s in sequence.split(','))
+    return sum(hash_algorithm(s) for s in sequence.split(","))
+
 
 def part_2(sequence: str) -> int:
     boxes = [OrderedDict() for _ in range(256)]
 
-    for step in sequence.split(','):
+    for step in sequence.split(","):
         if step[-1].isdigit():
             # Add or replace lens
             focal_length = int(step[-1])
@@ -50,5 +51,5 @@ def main():
     print(part_2(sequence))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

@@ -67,5 +67,8 @@ for day in $(seq 1 $days); do
     else
         curl -s -b session=$SESSION_COOKIE https://adventofcode.com/$year/day/$day/input -o $file
         echo_color $green "Downloaded day $day input file"
+
+        # Prevent rate limiting
+        sleep 0.25
     fi
 done

@@ -1,4 +1,3 @@
-
 """
 Day 7 - Scratchcards
 """
@@ -8,18 +7,20 @@ from collections import Counter
 from typing import Final, NamedTuple
 
 SCORES: Final[dict[str, int]] = {
-    rank: i for i, rank in enumerate(['2', '3', '4', '5', '6', '7', '8', '9', 'T', 'J', 'Q', 'K', 'A'])
+    rank: i for i, rank in enumerate(["2", "3", "4", "5", "6", "7", "8", "9", "T", "J", "Q", "K", "A"])
 }
 SCORES_WILDCARDS: Final[dict[str, int]] = {
-    rank: i for i, rank in enumerate(['J', '2', '3', '4', '5', '6', '7', '8', '9', 'T', 'Q', 'K', 'A'])
+    rank: i for i, rank in enumerate(["J", "2", "3", "4", "5", "6", "7", "8", "9", "T", "Q", "K", "A"])
 }
+
 
 class Hand(NamedTuple):
     cards: str
     bid: int
 
+
 def parse_input() -> list[Hand]:
-    with open('data/day07.txt', encoding='utf8') as f:
+    with open("data/2023/day07.txt", encoding="utf8") as f:
         lines = f.readlines()
 
     hands = []
@@ -64,23 +65,27 @@ def compare(hand_1: Hand, hand_2: Hand, wildcards: bool = False) -> int:
 
     return 0
 
+
 def apply_wildcards(counts: Counter):
     mc = counts.most_common()
     first_rank = mc[0]
 
-    if first_rank[0] == 'J':
+    if first_rank[0] == "J":
         if len(mc) > 1:
             second_rank = mc[1]
-            counts[second_rank[0]] += counts.pop('J', 0)
+            counts[second_rank[0]] += counts.pop("J", 0)
     else:
-        counts[first_rank[0]] += counts.pop('J', 0)
+        counts[first_rank[0]] += counts.pop("J", 0)
+
 
 def total_winnings(hands: list[Hand], wildcards: bool = False) -> int:
     hands = sorted(hands, key=functools.cmp_to_key(functools.partial(compare, wildcards=wildcards)))  # type: ignore
     return sum((i + 1) * hand.bid for i, hand in enumerate(hands))
 
+
 def part_1(hands: list[Hand]) -> int:
     return total_winnings(hands)
+
 
 def part_2(hands: list[Hand]) -> int:
     return total_winnings(hands, wildcards=True)
@@ -92,5 +97,5 @@ def main():
     print(part_2(hands))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

@@ -1,17 +1,17 @@
-
 """
 Day 1 - Trebuchet?!
 """
 
 import re
 
+
 def parse_input() -> list[str]:
-    with open('data/day01.txt', encoding='utf8') as f:
+    with open("data/2023/day01.txt", encoding="utf8") as f:
         return f.readlines()
 
 
 def part_1(lines: list[str]) -> int:
-    regex = r'(\d)'
+    regex = r"(\d)"
 
     def extract_number(line: str):
         occurrences = re.findall(regex, line)
@@ -23,13 +23,11 @@ def part_1(lines: list[str]) -> int:
 def part_2(lines: list[str]) -> int:
     digits = {
         digit: str(i + 1)
-        for i, digit in enumerate(
-            ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
-        )
+        for i, digit in enumerate(["one", "two", "three", "four", "five", "six", "seven", "eight", "nine"])
     }
 
-    digit_regex = '|'.join(digits)
-    regex = f'(?=(\\d|{digit_regex}))'
+    digit_regex = "|".join(digits)
+    regex = f"(?=(\\d|{digit_regex}))"
 
     def extract_number(line: str):
         occurrences = [match.group(1) for match in re.finditer(regex, line)]
@@ -51,5 +49,5 @@ def main():
     print(part_2(lines))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

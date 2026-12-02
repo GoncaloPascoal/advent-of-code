@@ -1,4 +1,3 @@
-
 """
 Day 3 - Rucksack Reorganization
 """
@@ -7,12 +6,13 @@ import itertools
 
 
 def parse_input() -> list[str]:
-    with open('data/day03.txt', encoding='utf8') as f:
-        return [line.strip() for line in f.readlines()]
+    with open("data/2022/day03.txt", encoding="utf8") as f:
+        return [line.strip() for line in f]
+
 
 def priority(item: str) -> int:
     # Priority is equal to the code point of the character with a certain offset
-    return ord(item) + (27 - ord('A') if item.isupper() else 1 - ord('a'))
+    return ord(item) + (27 - ord("A") if item.isupper() else 1 - ord("a"))
 
 
 def part_1(rucksacks: list[str]) -> int:
@@ -26,6 +26,7 @@ def part_1(rucksacks: list[str]) -> int:
         sum_priorities += priority(common_element)
 
     return sum_priorities
+
 
 def part_2(rucksacks: list[str]) -> int:
     sum_priorities = 0
@@ -47,5 +48,5 @@ def main():
     print(part_2(rucksacks))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

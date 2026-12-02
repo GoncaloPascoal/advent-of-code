@@ -1,4 +1,3 @@
-
 """
 Day 14 - Parabolic Reflector Dish
 """
@@ -8,26 +7,27 @@ from typing import Final
 
 import numpy as np
 
-
 EMPTY: Final[int] = 0
 CUBE_ROCK: Final[int] = 1
 ROUNDED_ROCK: Final[int] = 2
 
 TOTAL_CYCLES: Final[int] = 1_000_000_000
 
+
 def cell_to_int(cell: str) -> int:
     match cell:
-        case '.':
+        case ".":
             return EMPTY
-        case '#':
+        case "#":
             return CUBE_ROCK
-        case 'O':
+        case "O":
             return ROUNDED_ROCK
         case _:
             raise ValueError
 
+
 def parse_input() -> np.ndarray:
-    with open('data/day14.txt', encoding='utf8') as f:
+    with open("data/2023/day14.txt", encoding="utf8") as f:
         grid = [[cell_to_int(cell) for cell in line] for line in f.read().splitlines()]
 
     return np.array(grid)
@@ -38,6 +38,7 @@ class Direction(Enum):
     SOUTH = auto()
     WEST = auto()
     EAST = auto()
+
 
 def move_rocks(grid: np.ndarray, direction: Direction) -> np.ndarray:
     vertical = direction in (Direction.NORTH, Direction.SOUTH)
@@ -57,7 +58,7 @@ def move_rocks(grid: np.ndarray, direction: Direction) -> np.ndarray:
         case Direction.EAST:
             grid_transformed = np.fliplr(grid)
         case _:
-            assert False, 'Unreachable'
+            assert False, "Unreachable"
 
     for line_idx, line in enumerate(grid_transformed):
         current_cross = 0
@@ -97,7 +98,8 @@ def move_rocks(grid: np.ndarray, direction: Direction) -> np.ndarray:
         case Direction.EAST:
             return np.fliplr(new_grid)
         case _:
-            assert False, 'Unreachable'
+            assert False, "Unreachable"
+
 
 def calculate_load(grid: np.ndarray) -> int:
     load = 0
@@ -108,8 +110,10 @@ def calculate_load(grid: np.ndarray) -> int:
 
     return load
 
+
 def part_1(grid: np.ndarray) -> int:
     return calculate_load(move_rocks(grid, Direction.NORTH))
+
 
 def perform_cycle(grid: np.ndarray) -> np.ndarray:
     grid = move_rocks(grid, Direction.NORTH)
@@ -118,6 +122,7 @@ def perform_cycle(grid: np.ndarray) -> np.ndarray:
     grid = move_rocks(grid, Direction.EAST)
 
     return grid
+
 
 def part_2(grid: np.ndarray, use_tortoise_hare: bool = False) -> int:
     if use_tortoise_hare:
@@ -174,5 +179,5 @@ def main():
     print(part_2(grid))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

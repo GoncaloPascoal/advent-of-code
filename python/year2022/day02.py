@@ -1,38 +1,38 @@
-
 """
 Day 2 - Rock Paper Scissors
 """
 
 from enum import Enum
-from typing import Self, TypeAlias
+from typing import ClassVar, Self, TypeAlias
 
 
 class Move(Enum):
-    ROCK = {'score': 1}
-    PAPER = {'score': 2}
-    SCISSORS = {'score': 3}
+    ROCK: ClassVar = {"score": 1}
+    PAPER: ClassVar = {"score": 2}
+    SCISSORS: ClassVar = {"score": 3}
 
     @property
     def score(self) -> int:
-        return self.value['score']
+        return self.value["score"]
 
     @property
     def beats(self) -> Self:
-        return self.value['beats']
+        return self.value["beats"]
 
     @property
     def beat_by(self) -> Self:
-        return self.value['beat_by']
+        return self.value["beat_by"]
 
     def __repr__(self) -> str:
-        return f'{self.__class__.__name__}.{self.name}'
+        return f"{self.__class__.__name__}.{self.name}"
 
-Move.ROCK.value['beats'] = Move.SCISSORS
-Move.PAPER.value['beats'] = Move.ROCK
-Move.SCISSORS.value['beats'] = Move.PAPER
+
+Move.ROCK.value["beats"] = Move.SCISSORS
+Move.PAPER.value["beats"] = Move.ROCK
+Move.SCISSORS.value["beats"] = Move.PAPER
 
 for move in Move:
-    move.value['beats'].value['beat_by'] = move
+    move.value["beats"].value["beat_by"] = move
 
 
 SCORE_LOSS = 0
@@ -43,13 +43,13 @@ StrategyGuide: TypeAlias = list[tuple[Move, str]]
 
 
 def parse_input() -> StrategyGuide:
-    with open('data/day02.txt', encoding='utf8') as f:
+    with open("data/2022/day02.txt", encoding="utf8") as f:
         data = f.readlines()
 
     guide_map = {
-        'A': Move.ROCK,
-        'B': Move.PAPER,
-        'C': Move.SCISSORS,
+        "A": Move.ROCK,
+        "B": Move.PAPER,
+        "C": Move.SCISSORS,
     }
 
     guide = []
@@ -58,6 +58,7 @@ def parse_input() -> StrategyGuide:
         guide.append((guide_map[move_opp], code))
 
     return guide
+
 
 def calc_score(move_opp: Move, move_self: Move) -> int:
     score = move_self.score
@@ -73,17 +74,18 @@ def calc_score(move_opp: Move, move_self: Move) -> int:
 
 
 def part_1(guide: StrategyGuide) -> int:
-    move_map = {'X': Move.ROCK, 'Y': Move.PAPER, 'Z': Move.SCISSORS}
+    move_map = {"X": Move.ROCK, "Y": Move.PAPER, "Z": Move.SCISSORS}
     return sum(calc_score(move_opp, move_map[code]) for (move_opp, code) in guide)
+
 
 def part_2(guide: StrategyGuide) -> int:
     total_score = 0
 
-    for (move_opp, code) in guide:
-        if code == 'X':
+    for move_opp, code in guide:
+        if code == "X":
             # Lose
             move_self = move_opp.beats
-        elif code == 'Y':
+        elif code == "Y":
             # Draw
             move_self = move_opp
         else:
@@ -101,5 +103,5 @@ def main():
     print(part_2(guide))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

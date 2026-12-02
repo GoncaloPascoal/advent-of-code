@@ -1,4 +1,3 @@
-
 """
 Day 4 - Scratchcards
 """
@@ -10,13 +9,14 @@ class Scratchcard(NamedTuple):
     winning_nums: frozenset[int]
     my_nums: frozenset[int]
 
+
 def parse_input() -> list[Scratchcard]:
-    with open('data/day04.txt', encoding='utf8') as f:
-        lines = [line.strip().split(':')[1] for line in f.readlines()]
+    with open("data/2023/day04.txt", encoding="utf8") as f:
+        lines = [line.strip().split(":")[1] for line in f]
 
     cards = []
     for line in lines:
-        winning_str, my_str = line.split(' | ')
+        winning_str, my_str = line.split(" | ")
         card = Scratchcard(
             frozenset(int(x) for x in winning_str.split()),
             frozenset(int(x) for x in my_str.split()),
@@ -27,11 +27,8 @@ def parse_input() -> list[Scratchcard]:
 
 
 def part_1(cards: list[Scratchcard]) -> int:
-    return sum(
-        2 ** (len(matching) - 1)
-        for card in cards
-        if (matching := card.winning_nums & card.my_nums)
-    )
+    return sum(2 ** (len(matching) - 1) for card in cards if (matching := card.winning_nums & card.my_nums))
+
 
 def part_2(cards: list[Scratchcard]) -> int:
     num_cards = len(cards)
@@ -54,5 +51,5 @@ def main():
     print(part_2(cards))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

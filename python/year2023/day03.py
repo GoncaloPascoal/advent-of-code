@@ -1,4 +1,3 @@
-
 """
 Day 3 - Gondola Lift
 """
@@ -9,13 +8,14 @@ from typing import Final
 
 
 def parse_input() -> list[str]:
-    with open('data/day03.txt', encoding='utf8') as f:
+    with open("data/2023/2023/day03.txt", encoding="utf8") as f:
         return f.readlines()
 
 
-NUMBER_REGEX: Final[str] = r'\d+'
-SYMBOL_REGEX: Final[str] = r'[^\d\.]'
-GEAR_REGEX: Final[str] = r'\*'
+NUMBER_REGEX: Final[str] = r"\d+"
+SYMBOL_REGEX: Final[str] = r"[^\d\.]"
+GEAR_REGEX: Final[str] = r"\*"
+
 
 def part_1(data: list[str]) -> int:
     sum_parts = 0
@@ -31,13 +31,14 @@ def part_1(data: list[str]) -> int:
 
             # If there is a symbol (not a digit or a dot) in the surrounding characters
             if (
-                (i > 0 and re.search(SYMBOL_REGEX, data[i - 1][start:end])) or           # Previous line
-                (re.search(SYMBOL_REGEX, data[i][start] + data[i][end - 1])) or          # Current line
-                (i < len(data) - 1 and re.search(SYMBOL_REGEX, data[i + 1][start:end]))  # Next line
+                (i > 0 and re.search(SYMBOL_REGEX, data[i - 1][start:end]))  # Previous line
+                or (re.search(SYMBOL_REGEX, data[i][start] + data[i][end - 1]))  # Current line
+                or (i < len(data) - 1 and re.search(SYMBOL_REGEX, data[i + 1][start:end]))  # Next line
             ):
                 sum_parts += int(match.group())
 
     return sum_parts
+
 
 def part_2(data: list[str]) -> int:
     sum_gear_ratios = 0
@@ -55,6 +56,7 @@ def part_2(data: list[str]) -> int:
 
             def append_match(match: re.Match, line_idx: int, col_idx: int):
                 gear_to_numbers.setdefault((line_idx, col_idx), []).append(int(match.group()))
+
             append_match = functools.partial(append_match, number_match)
 
             if i > 0:
@@ -62,7 +64,7 @@ def part_2(data: list[str]) -> int:
                     append_match(i - 1, start + gear_match.start())
 
             for idx in (start, end - 1):
-                if data[i][idx] == '*':
+                if data[i][idx] == "*":
                     append_match(i, idx)
 
             if i < len(data) - 1:
@@ -83,5 +85,5 @@ def main():
     print(part_2(data))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

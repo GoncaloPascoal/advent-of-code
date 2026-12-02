@@ -1,4 +1,3 @@
-
 """
 Day 8 - Haunted Wasteland
 """
@@ -11,11 +10,12 @@ class Instructions(NamedTuple):
     directions: str
     network: dict[str, tuple[str, str]]
 
+
 def parse_input() -> Instructions:
-    with open('data/day08.txt', encoding='utf8') as f:
+    with open("data/2023/day08.txt", encoding="utf8") as f:
         lines = f.read()
 
-    directions, network_str = lines.split('\n\n')
+    directions, network_str = lines.split("\n\n")
     network = {}
 
     for line in network_str.splitlines():
@@ -26,25 +26,26 @@ def parse_input() -> Instructions:
 
 
 def part_1(instructions: Instructions) -> int:
-    node = 'AAA'
+    node = "AAA"
     steps = 0
     dir_idx = 0
 
-    while node != 'ZZZ':
+    while node != "ZZZ":
         direction = instructions.directions[dir_idx]
-        node = instructions.network[node][0 if direction == 'L' else 1]
+        node = instructions.network[node][0 if direction == "L" else 1]
 
         steps += 1
         dir_idx = (dir_idx + 1) % len(instructions.directions)
 
     return steps
 
+
 def part_2(instructions: Instructions) -> int:
     # This implementation can handle loops with offsets that cannot be solved purely with LCM.
     # TODO: investigate special cases when there are multiple "Z" nodes within a loop or where a single "Z"
     #  node is visited more than once.
 
-    nodes = [node for node in instructions.network if node[-1] == 'A']
+    nodes = [node for node in instructions.network if node[-1] == "A"]
 
     steps_until_loop = []
     loop_lengths = []
@@ -60,15 +61,15 @@ def part_2(instructions: Instructions) -> int:
             steps += 1
             dir_idx = (dir_idx + 1) % len(instructions.directions)
 
-            return instructions.network[node][0 if direction == 'L' else 1]
+            return instructions.network[node][0 if direction == "L" else 1]
 
-        while node[-1] != 'Z':
+        while node[-1] != "Z":
             node = next_node(node)
         steps_until_loop.append(steps)
 
         steps = 0
         node = next_node(node)
-        while node[-1] != 'Z':
+        while node[-1] != "Z":
             node = next_node(node)
         loop_lengths.append(steps)
 
@@ -95,5 +96,5 @@ def main():
     print(part_2(instructions))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

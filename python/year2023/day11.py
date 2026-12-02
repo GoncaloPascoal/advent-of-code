@@ -1,4 +1,3 @@
-
 """
 Day 11 - Cosmic Expansion
 """
@@ -7,15 +6,17 @@ import itertools
 
 
 def parse_input() -> list[str]:
-    with open('data/day11.txt', encoding='utf8') as f:
-        return [line.strip() for line in f.readlines()]
+    with open("data/2023/day11.txt", encoding="utf8") as f:
+        return [line.strip() for line in f]
 
 
 def empty_row_indices(universe: list[str]) -> set[int]:
-    return set(i for i, row in enumerate(universe) if '#' not in row)
+    return {i for i, row in enumerate(universe) if "#" not in row}
+
 
 def empty_col_indices(universe: list[str]) -> set[int]:
-    return set(j for j in range(len(universe[0])) if all(line[j] == '.' for line in universe))
+    return {j for j in range(len(universe[0])) if all(line[j] == "." for line in universe)}
+
 
 def calculate_sum_distances(universe: list[str], expansion_factor: int) -> int:
     sum_distances = 0
@@ -23,7 +24,7 @@ def calculate_sum_distances(universe: list[str], expansion_factor: int) -> int:
 
     for i, line in enumerate(universe):
         for j, character in enumerate(line):
-            if character == '#':
+            if character == "#":
                 galaxy_positions.add((i, j))
 
     empty_rows, empty_cols = empty_row_indices(universe), empty_col_indices(universe)
@@ -46,8 +47,10 @@ def calculate_sum_distances(universe: list[str], expansion_factor: int) -> int:
 
     return sum_distances
 
+
 def part_1(universe: list[str]) -> int:
     return calculate_sum_distances(universe, 2)
+
 
 def part_2(universe: list[str]) -> int:
     return calculate_sum_distances(universe, 1_000_000)
@@ -60,5 +63,5 @@ def main():
     print(part_2(universe))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
