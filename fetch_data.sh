@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# Puzzles unlock at midnight EST
+export TZ=EST
+
 red="\033[1;31m"
 green="\033[1;32m"
 blue="\033[1;34m"
@@ -49,11 +52,6 @@ if [[ $year -eq $current_year ]]; then
     else
         # Do not make requests for future puzzles
         days=$(($current_day > $days ? $days : $current_day))
-
-        # Puzzles unlock at 5 AM GMT
-        if [[ 10#$(date +%H%M) -lt 500 ]]; then
-            ((days--))
-        fi
     fi
 fi
 

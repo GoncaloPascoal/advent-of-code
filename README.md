@@ -12,9 +12,6 @@
 ./fetch_data.sh 2026
 ```
 
-> [!warning]
-> The logic used to avoid requesting future puzzles while Advent of Code is ongoing only works correctly in the GMT time zone.
-
 ## Table of Contents
 
 - [2026 (2 / 24 ⭐)](#2026-2--24-)
