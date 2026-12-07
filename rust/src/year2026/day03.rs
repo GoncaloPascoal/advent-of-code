@@ -58,7 +58,7 @@ pub fn solve() {
         }
     }
 
-    println!("Day 03");
+    println!("Day 3");
 
     println!("Part 1: {}", square_count);
     println!("Part 2: {}", rotated_square_count);
