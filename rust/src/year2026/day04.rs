@@ -32,7 +32,7 @@ fn minimum_instructions(barcode: &Vec<char>) -> usize {
 
 pub fn solve() {
     let barcodes = parse_input("../data/2026/day04.txt");
-    let flattened_barcode: Vec<char> = barcodes.iter().flatten().copied().collect();
+    let flattened_barcode = barcodes.iter().flatten().copied().collect();
 
     println!("Day 4");
 

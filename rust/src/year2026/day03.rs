@@ -23,10 +23,6 @@ fn parse_input(path: &str) -> Vec<Vec<Tile>> {
         .collect()
 }
 
-fn is_square(corners: [&Tile; 4]) -> bool {
-    corners.iter().all(|tile| matches!(tile, Tile::Tree))
-}
-
 pub fn solve() {
     let grid = parse_input("../data/2026/day03.txt");
 
@@ -46,7 +42,7 @@ pub fn solve() {
                         &grid[row_idx + offset][column_idx + offset - rotation_offset],
                     ];
 
-                    if is_square(corners) {
+                    if corners.iter().all(|tile| matches!(tile, Tile::Tree)) {
                         if rotation_offset == 0 {
                             square_count += 1;
                         }
