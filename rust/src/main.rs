@@ -4,4 +4,5 @@ fn main() {
     year2026::day01::solve();
     year2026::day03::solve();
     year2026::day04::solve();
+    year2026::day05::solve();
 }
