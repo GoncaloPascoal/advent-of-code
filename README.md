@@ -14,11 +14,11 @@
 
 ## Table of Contents
 
-- [2026 (8 / 24 ⭐)](#2026-8--24-)
+- [2026 (10 / 24 ⭐)](#2026-10--24-)
 - [2023 (30 / 50 ⭐)](#2023-30--50-)
 - [2022 (10 / 50 ⭐)](#2022-10--50-)
 
-### [2026](https://www.adventofcode.com/2026) (8 / 24 ⭐)
+### [2026](https://www.adventofcode.com/2026) (10 / 24 ⭐)
 
 |                   Day                    |                    Languages                    | Stars |
 | :--------------------------------------: | :---------------------------------------------: | :---: |
@@ -26,6 +26,7 @@
 | [2](https://adventofcode.com/2026/day/2) | [![](img/rust.png)](rust/src/year2026/day02.rs) | ⭐⭐  |
 | [3](https://adventofcode.com/2026/day/3) | [![](img/rust.png)](rust/src/year2026/day03.rs) | ⭐⭐  |
 | [4](https://adventofcode.com/2026/day/4) | [![](img/rust.png)](rust/src/year2026/day04.rs) | ⭐⭐  |
+| [5](https://adventofcode.com/2026/day/5) | [![](img/rust.png)](rust/src/year2026/day05.rs) | ⭐⭐  |
 
 ### [2023](https://www.adventofcode.com/2023) (30 / 50 ⭐)
 

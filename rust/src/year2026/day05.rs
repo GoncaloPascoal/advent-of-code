@@ -12,8 +12,8 @@ enum Operation {
 
 impl Operation {
     fn from(s: &str) -> Self {
-        if let Some(captures) = regex!(r"^\[(?<op>[/\*])?(?<digit>\d)\]$").captures(s) {
-            let digit = captures["digit"].parse().expect("Could not parse digit");
+        if let Some(captures) = regex!(r"^\[(?<op>[\/\*])?(?<digit>\d)\]$").captures(s) {
+            let digit = captures["digit"].parse().unwrap();
 
             match captures.name("op").map(|m| m.as_str()) {
                 Some("*") => Self::Multiply(digit),
@@ -56,7 +56,12 @@ fn parse_input(path: &str) -> Vec<Operation> {
         .collect()
 }
 
-fn count_numbers(numbers: &mut HashSet<u32>, operations: &Vec<Operation>, number: u32, depth: u32) {
+fn count_numbers_part_1(
+    numbers: &mut HashSet<u32>,
+    operations: &Vec<Operation>,
+    number: u32,
+    depth: u32,
+) {
     numbers.insert(number);
 
     if depth == 3 {
@@ -64,7 +69,23 @@ fn count_numbers(numbers: &mut HashSet<u32>, operations: &Vec<Operation>, number
     }
 
     for operation in operations {
-        count_numbers(numbers, operations, operation.apply(number), depth + 1);
+        count_numbers_part_1(numbers, operations, operation.apply(number), depth + 1);
+    }
+}
+
+fn count_numbers_part_2(numbers: &mut HashSet<u32>, operations: &Vec<Operation>, number: u32) {
+    if numbers.contains(&number) {
+        return;
+    }
+
+    numbers.insert(number);
+
+    for operation in operations {
+        let new_number = operation.apply(number);
+
+        if new_number < 10_000 {
+            count_numbers_part_2(numbers, operations, new_number);
+        }
     }
 }
 
@@ -72,9 +93,14 @@ pub fn solve() {
     let operations = parse_input("../data/2026/day05.txt");
 
     let mut numbers = HashSet::new();
-    count_numbers(&mut numbers, &operations, 0, 0);
+    count_numbers_part_1(&mut numbers, &operations, 0, 0);
 
     println!("Day 5");
 
     println!("Part 1: {}", numbers.iter().sum::<u32>());
+
+    numbers.clear();
+    count_numbers_part_2(&mut numbers, &operations, 0);
+
+    println!("Part 2: {}", numbers.iter().sum::<u32>());
 }
