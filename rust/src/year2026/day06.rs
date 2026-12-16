@@ -1,6 +1,10 @@
-use std::fs;
+use std::{collections::HashMap, fs};
 
-use petgraph::{algo::astar, graphmap::UnGraphMap};
+use petgraph::{
+    algo::{astar, johnson},
+    graphmap::UnGraphMap,
+    visit::Bfs,
+};
 
 struct Instruction {
     node: u32,
@@ -86,7 +90,54 @@ pub fn solve() {
 
     let middle_node = middle(shortest_path);
 
+    let mut coordinates_map: HashMap<u32, (i32, i32)> = HashMap::new();
+
+    coordinates_map.insert(1, (47, 30));
+    coordinates_map.insert(2, (29, 59));
+    coordinates_map.insert(3, (56, 35));
+
+    let distance_map = johnson(&graph, |_| 1).unwrap();
+
+    let mut reference_nodes: Vec<u32> = coordinates_map.keys().copied().collect();
+    let mut bfs = Bfs::new(&graph, 1);
+
+    while let Some(node) = bfs.next(&graph) {
+        if coordinates_map.contains_key(&node) {
+            continue;
+        }
+
+        let (neighbor_x, neighbor_y) = graph
+            .neighbors(node)
+            .find(|neighbor| coordinates_map.contains_key(neighbor))
+            .map(|neighbor| coordinates_map[&neighbor])
+            .expect("Could not find neighbor");
+
+        let candidates = [
+            (neighbor_x + 1, neighbor_y),
+            (neighbor_x - 1, neighbor_y),
+            (neighbor_x, neighbor_y + 1),
+            (neighbor_x, neighbor_y - 1),
+        ];
+
+        let coordinates = candidates
+            .iter()
+            .find(|(x, y)| {
+                reference_nodes.iter().all(|&reference_node| {
+                    let (reference_x, reference_y) = coordinates_map[&reference_node];
+                    let distance = (reference_x - x).abs() + (reference_y - y).abs();
+
+                    distance == distance_map[&(node, reference_node)]
+                })
+            })
+            .expect("Could not find coordinates")
+            .to_owned();
+
+        coordinates_map.insert(node, coordinates);
+        reference_nodes.push(node);
+    }
+
     println!("Day 6");
 
     println!("Part 1: {}", middle_node);
+    println!("Part 2: {:?}", coordinates_map[&2026]);
 }
