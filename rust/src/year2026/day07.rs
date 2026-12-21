@@ -109,7 +109,7 @@ fn gaussian_elimination(matrix: &mut Vec<Vec<f64>>) {
                     continue;
                 }
 
-                let factor = matrix[i][column_index] / matrix[row_index][column_index];
+                let factor = matrix[i][column_index];
 
                 matrix[i][column_index] = 0.0;
 
