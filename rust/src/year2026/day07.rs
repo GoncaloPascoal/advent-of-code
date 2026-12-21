@@ -141,29 +141,29 @@ pub fn solve() {
     let instructions = parse_input("../data/2026/day07.txt");
     let instruction_count = instructions.len();
 
-    let mut location_count = 0;
+    let mut id_count = 0;
     let mut index_map = HashMap::new();
 
-    let add_location = |id: &str| {
+    let add_id = |id: &str| {
         if index_map.contains_key(id) {
             return;
         }
 
-        index_map.insert(id.to_owned(), location_count);
-        location_count += 1;
+        index_map.insert(id.to_owned(), id_count);
+        id_count += 1;
     };
 
     instructions
         .iter()
         .flat_map(|instruction| instruction.ids())
-        .for_each(add_location);
+        .for_each(add_id);
 
     let mut x_matrix = Vec::with_capacity(instruction_count);
     let mut y_matrix = Vec::with_capacity(instruction_count);
 
     for instruction in instructions.iter() {
-        let mut x_row = vec![0.0; location_count + 1];
-        let mut y_row = vec![0.0; location_count + 1];
+        let mut x_row = vec![0.0; id_count + 1];
+        let mut y_row = vec![0.0; id_count + 1];
 
         match instruction {
             Instruction::Coordinates {
@@ -173,8 +173,8 @@ pub fn solve() {
                 x_row[index_map[id]] = 1.0;
                 y_row[index_map[id]] = 1.0;
 
-                x_row[location_count] = (*x).into();
-                y_row[location_count] = (*y).into();
+                x_row[id_count] = (*x).into();
+                y_row[id_count] = (*y).into();
             }
             Instruction::Offset {
                 id,
@@ -187,8 +187,8 @@ pub fn solve() {
                 y_row[index_map[id]] = 1.0;
                 y_row[index_map[other_id]] = -1.0;
 
-                x_row[location_count] = (*x_offset).into();
-                y_row[location_count] = (*y_offset).into();
+                x_row[id_count] = (*x_offset).into();
+                y_row[id_count] = (*y_offset).into();
             }
             Instruction::Between { id, id_1, id_2 } => {
                 x_row[index_map[id]] = 1.0;
@@ -199,8 +199,8 @@ pub fn solve() {
                 y_row[index_map[id_1]] = -0.5;
                 y_row[index_map[id_2]] = -0.5;
 
-                x_row[location_count] = 0.0;
-                y_row[location_count] = 0.0;
+                x_row[id_count] = 0.0;
+                y_row[id_count] = 0.0;
             }
         }
 
