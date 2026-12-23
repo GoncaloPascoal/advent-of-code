@@ -71,6 +71,8 @@ pub fn solve() {
     let projection: String = seed[projection_start..projection_end]
         .chars()
         .rev()
+        .skip(projection_offset)
+        .take(parameters.length)
         .collect();
 
     println!("Day 8");
@@ -80,8 +82,5 @@ pub fn solve() {
         &seed[parameters.start..parameters.start + parameters.length]
     );
 
-    println!(
-        "Part 2: {}",
-        &projection[projection_offset..projection_offset + parameters.length]
-    );
+    println!("Part 2: {}", &projection);
 }
