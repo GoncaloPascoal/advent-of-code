@@ -202,14 +202,11 @@ pub fn solve() {
                 let connections: Vec<_> = connections.into_iter().collect();
                 let possible_connections: Vec<_> = possible_connections.into_iter().collect();
 
-                if let &[first, second] = connections.as_slice() {
-                    mainboard[i][j] = Tile::Trace(Connection::try_from(first, second).unwrap());
-                    changed = true;
-                }
-
-                if let &[first, second] = possible_connections.as_slice() {
-                    mainboard[i][j] = Tile::Trace(Connection::try_from(first, second).unwrap());
-                    changed = true;
+                for candidate in [connections, possible_connections] {
+                    if let &[a, b] = candidate.as_slice() {
+                        mainboard[i][j] = Tile::Trace(Connection::try_from(a, b).unwrap());
+                        changed = true;
+                    }
                 }
             }
         }
