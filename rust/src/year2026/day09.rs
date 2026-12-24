@@ -149,6 +149,40 @@ fn parse_input(path: &str) -> Vec<Vec<Tile>> {
         .collect()
 }
 
+struct ConnectionAnalysis {
+    required_connections: HashSet<Direction>,
+    possible_connections: HashSet<Direction>,
+}
+
+fn analyze_connections(mainboard: &Vec<Vec<Tile>>, i: usize, j: usize) -> ConnectionAnalysis {
+    let mut required_connections = HashSet::new();
+    let mut possible_connections = HashSet::from([Up, Down, Left, Right]);
+
+    for (direction, neighbor) in [
+        (Up, mainboard.get(i - 1).map(|row| &row[j])),
+        (Down, mainboard.get(i + 1).map(|row| &row[j])),
+        (Left, mainboard[i].get(j - 1)),
+        (Right, mainboard[i].get(j + 1)),
+    ] {
+        if let Some(neighbor) = neighbor {
+            let opposite_direction = direction.opposite();
+
+            if !neighbor.can_have_direction(opposite_direction) {
+                possible_connections.remove(&direction);
+            } else if neighbor.has_direction(opposite_direction) {
+                required_connections.insert(direction);
+            }
+        } else {
+            possible_connections.remove(&direction);
+        }
+    }
+
+    ConnectionAnalysis {
+        required_connections,
+        possible_connections,
+    }
+}
+
 fn print_time(mainboard: &Vec<Vec<Tile>>) -> u64 {
     let mut print_time = 0;
 
@@ -170,39 +204,24 @@ pub fn solve() {
         let mut changed = false;
 
         for i in 0..mainboard.len() {
-            let row_length = mainboard[i].len();
-
-            for j in 0..row_length {
+            for j in 0..mainboard[i].len() {
                 if !matches!(&mainboard[i][j], Tile::DamagedTrace) {
                     continue;
                 }
 
-                let mut possible_connections = HashSet::from([Up, Down, Left, Right]);
-                let mut connections = HashSet::new();
+                let connection_analysis = analyze_connections(&mainboard, i, j);
 
-                for (direction, neighbor) in [
-                    (Up, mainboard.get(i - 1).map(|row| &row[j])),
-                    (Down, mainboard.get(i + 1).map(|row| &row[j])),
-                    (Left, mainboard[i].get(j - 1)),
-                    (Right, mainboard[i].get(j + 1)),
-                ] {
-                    if let Some(neighbor) = neighbor {
-                        let opposite_direction = direction.opposite();
+                let required_connections: Vec<_> = connection_analysis
+                    .required_connections
+                    .into_iter()
+                    .collect();
 
-                        if !neighbor.can_have_direction(opposite_direction) {
-                            possible_connections.remove(&direction);
-                        } else if neighbor.has_direction(opposite_direction) {
-                            connections.insert(direction);
-                        }
-                    } else {
-                        possible_connections.remove(&direction);
-                    }
-                }
+                let possible_connections: Vec<_> = connection_analysis
+                    .possible_connections
+                    .into_iter()
+                    .collect();
 
-                let connections: Vec<_> = connections.into_iter().collect();
-                let possible_connections: Vec<_> = possible_connections.into_iter().collect();
-
-                for candidate in [connections, possible_connections] {
+                for candidate in [required_connections, possible_connections] {
                     if let &[a, b] = candidate.as_slice() {
                         mainboard[i][j] = Tile::Trace(Connection::try_from(a, b).unwrap());
                         changed = true;
