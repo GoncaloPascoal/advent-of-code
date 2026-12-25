@@ -158,11 +158,19 @@ fn analyze_connections(mainboard: &Vec<Vec<Tile>>, i: usize, j: usize) -> Connec
     let mut required_connections = HashSet::new();
     let mut possible_connections = HashSet::from([Up, Down, Left, Right]);
 
+    let up_neighbor = i
+        .checked_sub(1)
+        .and_then(|index| mainboard.get(index))
+        .map(|row| &row[j]);
+    let down_neighbor = mainboard.get(i + 1).map(|row| &row[j]);
+    let left_neighbor = j.checked_sub(1).and_then(|index| mainboard[i].get(index));
+    let right_neighbor = mainboard[i].get(j + 1);
+
     for (direction, neighbor) in [
-        (Up, mainboard.get(i - 1).map(|row| &row[j])),
-        (Down, mainboard.get(i + 1).map(|row| &row[j])),
-        (Left, mainboard[i].get(j - 1)),
-        (Right, mainboard[i].get(j + 1)),
+        (Up, up_neighbor),
+        (Down, down_neighbor),
+        (Left, left_neighbor),
+        (Right, right_neighbor),
     ] {
         if let Some(neighbor) = neighbor {
             let opposite_direction = direction.opposite();
@@ -198,7 +206,7 @@ fn print_time(mainboard: &Vec<Vec<Tile>>) -> u64 {
 }
 
 pub fn solve() {
-    let mut mainboard = parse_input("../data/2026/day09b.txt");
+    let mut mainboard = parse_input("../data/2026/day09.txt");
 
     loop {
         let mut changed = false;
