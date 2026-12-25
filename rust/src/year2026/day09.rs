@@ -5,6 +5,7 @@ use std::{
 };
 
 use Direction::*;
+use itertools::Itertools;
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
 enum Direction {
@@ -205,6 +206,103 @@ fn print_time(mainboard: &Vec<Vec<Tile>>) -> u64 {
     print_time
 }
 
+fn apply_direction(i: usize, j: usize, direction: Direction) -> (usize, usize) {
+    match direction {
+        Up => (i - 1, j),
+        Down => (i + 1, j),
+        Left => (i, j - 1),
+        Right => (i, j + 1),
+    }
+}
+
+fn has_cycle(mainboard: &Vec<Vec<Tile>>, start_coordinates: (usize, usize)) -> bool {
+    let (mut i, mut j) = start_coordinates;
+
+    let mut last_direction: Option<Direction> = None;
+
+    loop {
+        if let Tile::Trace(connection) = &mainboard[i][j] {
+            let directions = connection.directions();
+
+            let direction = if let Some(last_direction) = last_direction {
+                let opposite_direction = last_direction.opposite();
+
+                *directions
+                    .iter()
+                    .find(|&&direction| direction != opposite_direction)
+                    .unwrap()
+            } else {
+                directions[0]
+            };
+
+            (i, j) = apply_direction(i, j, direction);
+            last_direction = Some(direction);
+
+            if (i, j) == start_coordinates {
+                return true;
+            }
+        } else {
+            return false;
+        }
+    }
+}
+
+fn repair_mainboard(
+    mainboard: &mut Vec<Vec<Tile>>,
+    damaged_trace_coordinates: &Vec<(usize, usize)>,
+    damage_trace_index: usize,
+) -> bool {
+    const CONNECTION_COUNT: usize = 2;
+
+    let (i, j) = damaged_trace_coordinates[damage_trace_index];
+    let connection_analysis = analyze_connections(&mainboard, i, j);
+
+    let required_connections: Vec<_> = connection_analysis
+        .required_connections
+        .iter()
+        .cloned()
+        .collect();
+
+    let possible_connections: HashSet<_> = connection_analysis
+        .possible_connections
+        .difference(&connection_analysis.required_connections)
+        .cloned()
+        .collect();
+
+    if required_connections.len() > CONNECTION_COUNT {
+        return false;
+    }
+
+    let missing_connection_count = CONNECTION_COUNT - required_connections.len();
+
+    for combination in possible_connections
+        .iter()
+        .combinations(missing_connection_count)
+    {
+        let mut connections = required_connections
+            .iter()
+            .chain(combination.iter().cloned())
+            .cloned();
+
+        let a = connections.next().unwrap();
+        let b = connections.next().unwrap();
+
+        mainboard[i][j] = Tile::Trace(Connection::try_from(a, b).unwrap());
+
+        if damage_trace_index == damaged_trace_coordinates.len() - 1 {
+            return true;
+        } else if !has_cycle(mainboard, (i, j)) {
+            if repair_mainboard(mainboard, damaged_trace_coordinates, damage_trace_index + 1) {
+                return true;
+            }
+        }
+    }
+
+    mainboard[i][j] = Tile::DamagedTrace;
+
+    false
+}
+
 pub fn solve() {
     let mut mainboard = parse_input("../data/2026/day09.txt");
 
@@ -245,7 +343,45 @@ pub fn solve() {
 
     let partially_repaired_print_time = print_time(&mainboard);
 
+    let damaged_trace_coordinates: Vec<_> = (0..mainboard.len())
+        .flat_map(|i| {
+            (0..mainboard[i].len())
+                .map(move |j| (i, j))
+                .filter(|&(i, j)| matches!(mainboard[i][j], Tile::DamagedTrace))
+        })
+        .collect();
+
+    /* 1. If at end, analyze circuit and return true if there is a continuous loop, false otherwise.
+     * 2. Analyze trace.
+     * 3. If possible connections < 2, return false.
+     * 4. Otherwise, for each combination, set trace and recurse to next iteration.
+     * 5. If recursion returns false, set next combination. If it returns true, return true.
+     * 6. If all combinations are exhaused, return to damaged trace and return false.
+     */
+
+    for row in mainboard.iter() {
+        println!(
+            "{}",
+            row.iter().map(|tile| tile.as_char()).collect::<String>()
+        );
+    }
+
+    assert!(
+        repair_mainboard(&mut mainboard, &damaged_trace_coordinates, 0),
+        "Cannot fully repair mainboard"
+    );
+
+    for row in mainboard.iter() {
+        println!(
+            "{}",
+            row.iter().map(|tile| tile.as_char()).collect::<String>()
+        );
+    }
+
+    let fully_repaired_print_time = print_time(&mainboard);
+
     println!("Day 9");
 
     println!("Part 1: {}", partially_repaired_print_time);
+    println!("Part 2: {}", fully_repaired_print_time);
 }
