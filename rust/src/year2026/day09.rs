@@ -351,32 +351,10 @@ pub fn solve() {
         })
         .collect();
 
-    /* 1. If at end, analyze circuit and return true if there is a continuous loop, false otherwise.
-     * 2. Analyze trace.
-     * 3. If possible connections < 2, return false.
-     * 4. Otherwise, for each combination, set trace and recurse to next iteration.
-     * 5. If recursion returns false, set next combination. If it returns true, return true.
-     * 6. If all combinations are exhaused, return to damaged trace and return false.
-     */
-
-    for row in mainboard.iter() {
-        println!(
-            "{}",
-            row.iter().map(|tile| tile.as_char()).collect::<String>()
-        );
-    }
-
     assert!(
         repair_mainboard(&mut mainboard, &damaged_trace_coordinates, 0),
         "Cannot fully repair mainboard"
     );
-
-    for row in mainboard.iter() {
-        println!(
-            "{}",
-            row.iter().map(|tile| tile.as_char()).collect::<String>()
-        );
-    }
 
     let fully_repaired_print_time = print_time(&mainboard);
 
